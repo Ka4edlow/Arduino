@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Освітленість</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Графік освітленості</h2>
+  <canvas id="luxChart"></canvas>
+  <script>
+    const data = {{ data|tojson }};
+    const labels = data.map((_, i) => "Замір " + (i+1));
+    const luxValues = data.map(d => d.Illuminance);
+
+    new Chart(document.getElementById('luxChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Освітленість (lx)',
+          data: luxValues,
+          borderColor: 'green',
+          fill: false
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
