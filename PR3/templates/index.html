@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Моніторинг енергії</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Споживання електроенергії</h1>
+  <canvas id="powerChart"></canvas>
+  <canvas id="tempChart"></canvas>
+  <canvas id="humChart"></canvas>
+
+  <script>
+    const data = {{ data|tojson }};
+    const labels = data.map((_, i) => "Замір " + (i+1));
+    const power = data.map(d => d[2]);
+    const temp = data.map(d => d[3]);
+    const hum = data.map(d => d[4]);
+
+    new Chart(document.getElementById('powerChart'), {
+      type: 'line',
+      data: { labels, datasets:[{label:'Потужність (W)', data:power, borderColor:'green'}] }
+    });
+
+    new Chart(document.getElementById('tempChart'), {
+      type: 'line',
+      data: { labels, datasets:[{label:'Температура (°C)', data:temp, borderColor:'red'}] }
+    });
+
+    new Chart(document.getElementById('humChart'), {
+      type: 'line',
+      data: { labels, datasets:[{label:'Вологість (%)', data:hum, borderColor:'blue'}] }
+    });
+  </script>
+</body>
+</html>
